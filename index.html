@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>STALL × UAATEAM — більше покупок з телефона</title>
+<meta name="description" content="Пропозиція UAATEAM для stall.ua: чотири зміни на сайті, дані GA4, інтерактивний прототип і калькулятор ефекту.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STALL: ті самі відвідувачі — більше покупок з телефона">
+<meta property="og:description" content="Чотири зміни на сайті, дані GA4, прототип і калькулятор ефекту.">
+<meta property="og:image" content="https://maxsushek.github.io/kp-stall-cro/img/og.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233cc96b'/%3E%3Cpath d='M18 40l10-12 8 7 10-13' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  /* Лендинг для власника STALL: що показують дані, що змінюємо, скільки це дасть.
+     Кольори stall.ua (зелений «Купити», фіолетовий), системний шрифт — як у прототипі. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    color-scheme: light;
+    --g: #3cc96b; --gd: #2aa957; --gdd: #1d8a47; --gl: #e6f8ed;
+    --p: #a66cf0; --pd: #8b4fe0; --pl: #f3ecfe;
+    --ink: #1f2a44; --ink2: #3a4157; --mute: #6b7186; --line: #e6e8ee;
+    --bg: #f6f6f9; --red: #e5484d; --redl: #fdecee;
+    /* серії графіка: перевірено validate_palette (світла тема, без провалів) */
+    --c1: #2aa957; --c2: #8b4fe0; --c3: #f2a600; --c4: #257de0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; animation: none !important; } }
+  body { background: var(--bg); overflow-x: clip; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: var(--pd); }
+  h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--p); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ── шапка ── */
+  .nav { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.88); backdrop-filter: saturate(1.6) blur(12px); -webkit-backdrop-filter: saturate(1.6) blur(12px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { height: 64px; display: flex; align-items: center; gap: 16px; }
+  .logo { font-size: 20px; letter-spacing: 6px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .logo small { letter-spacing: 0; font-size: 13px; font-weight: 700; color: var(--mute); margin-left: 2px; }
+  .nav ul { display: flex; gap: 2px; list-style: none; margin-left: auto; }
+  .nav ul a { display: block; padding: 8px 12px; border-radius: 999px; color: var(--ink2); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+  .nav ul a:hover { background: var(--bg); color: var(--ink); }
+  .nav .btn { margin-left: 8px; }
+  @media (max-width: 960px) { .nav ul { display: none; } .nav .btn { margin-left: auto; } }
+  @media (max-width: 420px) { .logo small { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 14px; font: inherit; font-weight: 700; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s, box-shadow .15s, background-color .15s; white-space: nowrap; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.g { background: var(--g); color: #fff; box-shadow: 0 10px 22px rgba(42,169,87,.28); }
+  .btn.g:hover { background: var(--gd); }
+  .btn.o { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn.o:hover { box-shadow: inset 0 0 0 1.5px var(--p); color: var(--pd); }
+  .btn.sm { min-height: 40px; padding: 0 16px; font-size: 14.5px; border-radius: 12px; }
+
+  /* ── перший екран ── */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+    background: radial-gradient(800px 520px at 88% 8%, #eee2ff 0, transparent 62%), radial-gradient(700px 480px at -5% 105%, #dcf5e5 0, transparent 60%), #fbfbfd; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 32px; align-items: center; padding-top: 56px; padding-bottom: 48px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 700; color: var(--pd); }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--g); box-shadow: 0 0 0 4px rgba(60,201,107,.2); }
+  .hero h1 { font-size: clamp(36px, 4.6vw, 56px); font-weight: 800; margin-top: 18px; }
+  .hero h1 em { font-style: normal; color: var(--gd); }
+  .hero .lead { font-size: clamp(17px, 1.6vw, 19.5px); color: var(--ink2); margin-top: 18px; max-width: 33em; }
+  .money { display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 14px 18px; background: #fff; border-radius: 18px; box-shadow: 0 1px 0 var(--line), 0 12px 30px rgba(31,42,68,.07); width: fit-content; max-width: 100%; }
+  .money b { font-size: clamp(34px, 4.4vw, 48px); font-weight: 800; letter-spacing: -.03em; color: var(--gdd); white-space: nowrap; }
+  .money span { font-size: 14px; line-height: 1.4; color: var(--ink2); font-weight: 600; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .src { font-size: 13px; color: var(--mute); margin-top: 18px; }
+  .stage { position: relative; height: 600px; }
+  .ph { position: absolute; width: 262px; filter: drop-shadow(0 30px 40px rgba(31,42,68,.18)) drop-shadow(0 6px 12px rgba(31,42,68,.08)); }
+  .ph.a { left: 4%; top: 8px; transform: rotate(-4deg); z-index: 2; }
+  .ph.b { right: 2%; top: 64px; transform: rotate(5deg); }
+  .tag { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 10px 14px; box-shadow: 0 14px 30px rgba(31,42,68,.16); font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+  .tag .d { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 15px; }
+  .tag small { display: block; font-weight: 600; color: var(--mute); font-size: 12px; }
+  .tag.t1 { left: -2%; top: 300px; } .tag.t1 .d { background: var(--gl); color: var(--gdd); }
+  .tag.t2 { right: 0; top: 18px; } .tag.t2 .d { background: var(--pl); color: var(--pd); }
+  .tag.t3 { right: 6%; bottom: 40px; } .tag.t3 .d { background: #fff4d6; color: #a36b00; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding-bottom: 56px; }
+  .kpi { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(31,42,68,.05); }
+  .kpi b { display: block; font-size: clamp(28px, 3vw, 36px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+  .kpi b.r { color: var(--red); } .kpi b.p { color: var(--pd); } .kpi b.g { color: var(--gdd); }
+  .kpi span { display: block; font-size: 14px; color: var(--ink2); margin-top: 6px; line-height: 1.4; }
+
+  @media (max-width: 980px) {
+    .hero-in { grid-template-columns: minmax(0, 1fr); padding-top: 36px; }
+    .stage { height: 470px; max-width: 520px; width: 100%; margin: 0 auto; }
+    .ph { width: 210px; }
+    .tag.t1 { top: 250px; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .stage { height: 390px; }
+    .ph { width: 170px; } .ph.a { left: 0; } .ph.b { right: 0; top: 44px; }
+    .tag { font-size: 12.5px; padding: 8px 10px; } .tag .d { width: 26px; height: 26px; }
+    .tag.t1 { top: 210px; left: 0; } .tag.t2 { top: 0; } .tag.t3 { bottom: 14px; right: 0; }
+    .tag small { display: none; }
+    .money { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .kpis { gap: 10px; } .kpi { padding: 14px; } .kpi b { font-size: 24px; } .kpi span { font-size: 13px; }
+  }
+
+  /* ── секції ── */
+  section.s { padding: 88px 0 0; }
+  .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--pd); }
+  .s h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 800; margin-top: 10px; max-width: 22em; }
+  .s .intro { font-size: 17.5px; color: var(--ink2); margin-top: 14px; max-width: 46em; }
+  .card { background: #fff; border-radius: 22px; box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(31,42,68,.05); }
+  .note { font-size: 13.5px; color: var(--mute); margin-top: 14px; line-height: 1.5; max-width: 60em; }
+
+  /* дані GA4 */
+  .ga { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: 28px; margin-top: 36px; align-items: start; }
+  .shot { padding: 14px; }
+  .shot .pic { position: relative; border-radius: 12px; overflow: hidden; cursor: zoom-in; box-shadow: inset 0 0 0 1px var(--line); }
+  .mark { position: absolute; border: 2.5px solid var(--red); border-radius: 8px; box-shadow: 0 0 0 4px rgba(229,72,77,.14); pointer-events: none; }
+  .mark i { position: absolute; top: -13px; left: -13px; width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; font: 800 14px/26px inherit; font-style: normal; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+  .shot figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--mute); padding: 12px 4px 2px; }
+  .shot figcaption button { font: inherit; font-weight: 700; color: var(--pd); background: none; border: 0; cursor: pointer; padding: 0; }
+  .finds { list-style: none; display: grid; gap: 14px; }
+  .find { padding: 20px 22px 20px 64px; position: relative; }
+  .find > i { position: absolute; left: 20px; top: 20px; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; font-style: normal; font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+  .find h3 { font-size: 19px; }
+  .find p { font-size: 15px; color: var(--ink2); margin-top: 6px; }
+  .find .fix { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--gdd); }
+  .find .fix::before { content: "→ "; }
+
+  .dev { margin-top: 28px; padding: 26px 28px; }
+  .dev-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  .dev h3 { font-size: 21px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 600; color: var(--ink2); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+  .dev-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 20px; }
+  .dev-row h4 { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .pair { margin-top: 10px; display: grid; gap: 6px; }
+  .bar { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 10px; align-items: center; font-size: 13.5px; color: var(--ink2); }
+  .bar .t { position: relative; height: 26px; }
+  .bar .t i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+  .bar .t b { position: absolute; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--ink); padding-left: 8px; }
+  .dev-row.hl { background: var(--redl); margin: -12px; padding: 12px; border-radius: 14px; }
+  .dev-row.hl h4 { color: #b4232a; }
+
+  /* як зараз / макет */
+  .phones3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
+  .phones4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
+  .shotc { display: flex; flex-direction: column; }
+  .shotc img { width: 100%; max-width: 300px; margin: 0 auto; cursor: zoom-in; filter: drop-shadow(0 18px 26px rgba(31,42,68,.12)); }
+  .shotc .cap { margin-top: 18px; display: flex; gap: 12px; }
+  .shotc .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; background: var(--red); }
+  .phones4 .n { background: var(--pd); }
+  .shotc h3 { font-size: 18px; }
+  .shotc p { font-size: 14.5px; color: var(--ink2); margin-top: 4px; }
+  .eff { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: 10px; padding: 6px 10px; border-radius: 10px; background: var(--gl); color: var(--gdd); font-weight: 800; font-size: 15px; }
+  .eff small { font-weight: 600; font-size: 12.5px; color: var(--gdd); }
+  .extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+  .extra .card { padding: 22px 24px; }
+  .extra h3 { font-size: 18px; }
+  .extra p { font-size: 14.5px; color: var(--ink2); margin-top: 6px; }
+  .pill { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 800; padding: 4px 9px; border-radius: 8px; background: var(--pl); color: var(--pd); }
+  .sum { margin-top: 18px; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--ink); color: #fff; border-radius: 22px; }
+  .sum b { font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -.02em; }
+  .sum p { font-size: 14.5px; color: #c9cede; max-width: 40em; }
+
+  /* прототип */
+  .proto { margin-top: 32px; padding: 14px; }
+  .proto-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 4px 14px; flex-wrap: wrap; }
+  .seg { display: inline-flex; padding: 4px; gap: 4px; background: var(--bg); border-radius: 12px; }
+  .seg button { font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink2); background: transparent; border: 0; border-radius: 9px; min-height: 38px; padding: 0 14px; cursor: pointer; }
+  .seg button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(31,42,68,.14); }
+  .proto iframe { display: block; width: 100%; height: 860px; border: 0; border-radius: 14px; background: var(--bg); }
+  .proto-m { display: none; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; align-items: center; padding: 18px; }
+  .proto-m img { width: 120px; }
+  .proto-m p { font-size: 15px; color: var(--ink2); margin: 6px 0 14px; }
+  @media (max-width: 900px) { .proto { display: none; } .proto-m { display: grid; margin-top: 28px; } }
+
+  /* прогноз і калькулятор */
+  .scen { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; align-items: center; }
+  .scen .seg button { padding: 0 16px; }
+  .scen span { font-size: 14px; color: var(--mute); }
+  .calc { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 22px; margin-top: 18px; align-items: start; }
+  .ctrl { padding: 8px 22px 14px; }
+  .lev { padding: 18px 0; border-bottom: 1px solid var(--line); --c: var(--c1); }
+  .lev:last-of-type { border-bottom: 0; }
+  .lev-h { display: flex; align-items: center; gap: 10px; }
+  .lev-h i { flex: none; width: 12px; height: 12px; border-radius: 4px; background: var(--c); }
+  .lev-h h3 { font-size: 16px; }
+  .lev label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14px; color: var(--ink2); margin-top: 8px; }
+  .lev label output { font-weight: 800; color: var(--ink); font-size: 16px; white-space: nowrap; }
+  .lev .ctx { font-size: 13px; color: var(--mute); margin-top: 2px; }
+  .lev .ctx b { color: var(--ink); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: transparent; cursor: pointer; margin-top: 4px; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--c) var(--f, 0%), #e3e5ec var(--f, 0%)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 3px solid var(--c); margin-top: -9px; box-shadow: 0 2px 6px rgba(31,42,68,.2); }
+  input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #e3e5ec; }
+  input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--c); }
+  input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--c); }
+  details.asm { padding: 14px 0 4px; border-top: 1px solid var(--line); }
+  details.asm summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+  details.asm summary::-webkit-details-marker { display: none; }
+  details.asm summary::after { content: "+"; font-size: 20px; color: var(--mute); }
+  details.asm[open] summary::after { content: "−"; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+  .fields label { font-size: 13px; color: var(--ink2); display: grid; gap: 4px; }
+  .fields input { font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); width: 100%; min-height: 44px; padding: 0 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-variant-numeric: tabular-nums; }
+  .fields input:focus { border-color: var(--p); outline: none; }
+
+  .res { padding: 24px 26px; }
+  .res-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: end; }
+  .res-main .k { font-size: 14px; font-weight: 700; color: var(--mute); }
+  .res-main b { display: block; font-size: clamp(40px, 5vw, 58px); font-weight: 800; letter-spacing: -.03em; color: var(--gdd); line-height: 1.05; margin-top: 4px; }
+  .res-main span { font-size: 14px; color: var(--ink2); }
+  .res-year { background: var(--bg); border-radius: 16px; padding: 14px 16px; }
+  .res-year .k { font-size: 13px; font-weight: 700; color: var(--mute); }
+  .res-year b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px; }
+  .res-year span { font-size: 12.5px; color: var(--mute); }
+  .mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+  .mini > div { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .mini .k { font-size: 12.5px; color: var(--mute); font-weight: 600; line-height: 1.3; }
+  .mini b { display: block; font-size: 20px; font-weight: 800; margin-top: 4px; }
+  .mini b s { color: var(--mute); font-weight: 600; text-decoration: none; font-size: 15px; }
+  .mini em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--gdd); }
+  .chart-h { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .chart-h h3 { font-size: 17px; }
+  .chart-h p { font-size: 13px; color: var(--mute); }
+  .chart { position: relative; margin-top: 12px; }
+  .chart svg { display: block; width: 100%; height: 300px; overflow: visible; }
+  .chart .ax { font-size: 12px; fill: var(--mute); font-family: inherit; }
+  .chart .grid { stroke: #eceef3; stroke-width: 1; }
+  .chart .hit { fill: transparent; cursor: pointer; outline: none; }
+  .chart .hit:hover, .chart .hit:focus { fill: rgba(31,42,68,.04); }
+  .tip { position: absolute; z-index: 5; pointer-events: none; background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 10px 28px rgba(31,42,68,.18), 0 0 0 1px var(--line); font-size: 13px; min-width: 210px; opacity: 0; transition: opacity .12s; }
+  .tip.on { opacity: 1; }
+  .tip h4 { font-size: 13.5px; margin-bottom: 6px; }
+  .tip div { display: flex; justify-content: space-between; gap: 14px; margin-top: 3px; color: var(--ink2); }
+  .tip div i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+  .tip div b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tip .tt { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; font-weight: 700; color: var(--ink); }
+  table.brk { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14px; }
+  .brk th { text-align: left; font-size: 12.5px; font-weight: 700; color: var(--mute); padding: 0 8px 8px 0; border-bottom: 1px solid var(--line); }
+  .brk td { padding: 11px 8px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .brk td:first-child { font-weight: 700; }
+  .brk td:first-child i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: 0; }
+  .brk .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .brk .ch { color: var(--ink2); }
+  .brk tfoot td { font-weight: 800; border-bottom: 0; }
+  details.mon { margin-top: 14px; }
+  details.mon summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--pd); }
+  .tw { overflow-x: auto; margin-top: 10px; }
+  .tw table { border-collapse: collapse; font-size: 13px; min-width: 640px; width: 100%; }
+  .tw th, .tw td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tw th:first-child, .tw td:first-child { text-align: left; }
+  .sticky-res { display: none; }
+  @media (max-width: 980px) {
+    .calc { grid-template-columns: minmax(0, 1fr); }
+    .sticky-res { display: flex; position: sticky; bottom: 10px; z-index: 20; margin-top: 12px; justify-content: space-between; align-items: center; gap: 10px; background: var(--ink); color: #fff; border-radius: 16px; padding: 12px 16px; box-shadow: 0 12px 30px rgba(31,42,68,.3); font-size: 14px; }
+    .sticky-res b { font-size: 22px; font-weight: 800; color: #7ee2a0; }
+    .sticky-res { transition: opacity .2s, transform .2s; }
+    .sticky-res.off { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  }
+  @media (max-width: 600px) {
+    .res { padding: 20px 16px; } .ctrl { padding: 4px 16px 12px; }
+    .res-top { grid-template-columns: minmax(0, 1fr); }
+    .mini { grid-template-columns: minmax(0, 1fr); }
+    .brk .ch { display: none; }
+    .fields { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* як перевіряємо, план, потрібно */
+  .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+  .grid4 .card { padding: 22px; }
+  .ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--pl); color: var(--pd); }
+  .grid4 h3 { font-size: 17.5px; margin-top: 14px; }
+  .grid4 p { font-size: 14.5px; color: var(--ink2); margin-top: 6px; }
+  .plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+  .step { padding: 22px; position: relative; }
+  .step .when { display: inline-block; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 8px; background: var(--bg); color: var(--ink2); }
+  .step.now .when { background: var(--g); color: #fff; }
+  .step h3 { font-size: 18px; margin-top: 12px; }
+  .step ul { list-style: none; margin-top: 8px; }
+  .step li { font-size: 14.5px; color: var(--ink2); padding: 6px 0 6px 18px; position: relative; }
+  .step li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--p); }
+  .needs { padding: 26px 28px; margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 40px; }
+  .needs li { list-style: none; position: relative; padding: 10px 0 10px 34px; font-size: 15px; border-bottom: 1px solid var(--line); }
+  .needs li::before { content: ""; position: absolute; left: 0; top: 11px; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--p); }
+  .needs li.u::before { border-color: var(--red); background: var(--redl); }
+  .needs li.u b { color: #b4232a; }
+  @media (max-width: 980px) { .grid4, .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ga { grid-template-columns: minmax(0, 1fr); } .dev-rows { grid-template-columns: minmax(0, 1fr); gap: 22px; } .phones4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px; } }
+  @media (max-width: 760px) {
+    .phones3 { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding: 16px; }
+    .phones3 > * { scroll-snap-align: start; }
+    .extra, .needs { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) { .grid4, .plan { grid-template-columns: minmax(0, 1fr); } .phones4 { grid-template-columns: minmax(0, 1fr); } .phones4 .shotc img { max-width: 260px; } .dev { padding: 20px 16px; } .needs { padding: 18px 16px; } section.s { padding-top: 64px; } }
+
+  /* фінал */
+  .final { margin-top: 96px; background: var(--ink); color: #fff; }
+  .final .wrap { padding-top: 64px; padding-bottom: 64px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+  .final h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; }
+  .final p { color: #c9cede; font-size: 17px; margin-top: 12px; max-width: 34em; }
+  .final .actions { justify-content: flex-end; }
+  .final .btn.o { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3); }
+  @media (max-width: 860px) { .final .wrap { grid-template-columns: minmax(0, 1fr); } .final .actions { justify-content: flex-start; } }
+  footer { background: var(--ink); color: #9aa1b5; font-size: 13px; line-height: 1.55; border-top: 1px solid rgba(255,255,255,.08); }
+  footer .wrap { padding-top: 22px; padding-bottom: 32px; }
+
+  /* збільшення картинок */
+  dialog.lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; margin: auto; }
+  dialog.lb::backdrop { background: rgba(15,20,35,.82); }
+  dialog.lb img { max-width: 96vw; max-height: 90vh; width: auto; border-radius: 12px; background: #fff; }
+  dialog.lb button { position: fixed; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; font-size: 22px; cursor: pointer; }
+
+  .rv { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  .rv.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">STALL<small>× UAATEAM</small></a>
+    <ul>
+      <li><a href="#dani">Дані GA4</a></li>
+      <li><a href="#zaraz">Як зараз</a></li>
+      <li><a href="#zminy">Що змінюємо</a></li>
+      <li><a href="#prototyp">Прототип</a></li>
+      <li><a href="#plan">План</a></li>
+    </ul>
+    <a class="btn g sm" href="#prognoz">Калькулятор</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ═══ ПЕРШИЙ ЕКРАН ═══ -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="chip"><i></i>CRO для stall.ua · грудень 2026</span>
+        <h1>Ті самі відвідувачі&nbsp;— <em>більше покупок</em> з телефона</h1>
+        <p class="lead">Чотири зміни в картці товару, кошику й після оформлення. Бюджет на рекламу той самий, а кожну зміну спершу перевіряємо A/B-тестом.</p>
+        <div class="money"><b>+₴0,5–1 млн</b><span>маржинального прибутку (CM)<br>на місяць, наша оцінка</span></div>
+        <div class="actions">
+          <a class="btn g" href="#prognoz">Порахувати ефект</a>
+          <a class="btn o" href="#prototyp">Відкрити прототип</a>
+        </div>
+        <p class="src">Дані: GA4 stall.ua, лише Україна, 1 вересня – 30 листопада 2026.</p>
+      </div>
+      <div class="stage" aria-label="Макет нової картки товару й кошика на телефоні">
+        <img class="ph a" src="img/maket-1.webp" width="600" height="1257" alt="Макет картки товару: «Купити в 1 клік», дата доставки, «З цим товаром купують», закріплена панель «Купити»">
+        <img class="ph b" src="img/maket-3.webp" width="600" height="1257" alt="Макет кошика з блоком «Додайте до замовлення»">
+        <div class="tag t1"><span class="d">⚡</span><span>Купити в 1 клік<small>лише номер телефону</small></span></div>
+        <div class="tag t2"><span class="d">🚚</span><span>Отримаєте в четвер<small>дата доставки в картці</small></span></div>
+        <div class="tag t3"><span class="d">🎁</span><span>+ Додайте до замовлення<small>у тій самій посилці</small></span></div>
+      </div>
+    </div>
+    <div class="wrap kpis">
+      <div class="kpi"><b class="num">10,7 тис.</b><span>замовлень на місяць</span></div>
+      <div class="kpi"><b class="p">88%</b><span>покупців — з телефона</span></div>
+      <div class="kpi"><b class="r">6 з 100</b><span>додають відкритий товар у кошик</span></div>
+      <div class="kpi"><b class="r">48% / 57%</b><span>від кошика до покупки: телефон / комп'ютер</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ ДАНІ GA4 ═══ -->
+  <section class="s" id="dani">
+    <div class="wrap">
+      <div class="eyebrow">Чому ми так думаємо</div>
+      <h2>Що показує GA4: де STALL втрачає покупців</h2>
+      <p class="intro">Звіт «Шлях до покупки» за типом пристрою, лише Україна: ≈40% користувачів GA4 — боти з інших країн, які нічого не купують, тому їх прибрано. Позначки — три місця, де відпадає найбільше людей.</p>
+
+      <div class="ga">
+        <figure class="card shot rv">
+          <div class="pic" data-zoom="img/ga4-voronka.png" role="button" tabindex="0" aria-label="Збільшити скриншот GA4">
+            <img src="img/ga4-voronka.png" width="1212" height="1040" alt="GA4, Purchase journey за типом пристрою, Україна, 1 вересня – 30 листопада 2026: старт сесії 975 865, перегляд товару 796 565, додали в кошик 51 284, почали оформлення 38 673, покупка 25 078; телефони — 22 132 покупці з 25 078">
+            <span class="mark" style="left:42.4%;top:22%;width:18.4%;height:6.6%"><i>1</i></span>
+            <span class="mark" style="left:24.8%;top:59.4%;width:16.8%;height:4.6%"></span>
+            <span class="mark" style="left:2.6%;top:81.6%;width:94.4%;height:8.2%"><i>2</i></span>
+            <span class="mark" style="left:60.6%;top:59.4%;width:18.2%;height:4.6%"><i>3</i></span>
+          </div>
+          <figcaption><span>GA4 → Explore → Purchase journey: Device category · Country = Ukraine</span><button type="button" data-zoom="img/ga4-voronka.png">Збільшити ↗</button></figcaption>
+        </figure>
+
+        <ol class="finds">
+          <li class="card find rv"><i>1</i>
+            <h3>94 з 100 не додають товар у кошик</h3>
+            <p>Товар відкрили 797 тис. людей, у кошик додали 51 тис. — 6,4%. На телефоні «Купити» зникає після першого екрана, а дати доставки в картці немає, хоча це подарунки до свята.</p>
+            <div class="fix">Закріплена кнопка з датою доставки, «З цим товаром купують»</div>
+          </li>
+          <li class="card find rv"><i>2</i>
+            <h3>З кошика телефон купує рідше</h3>
+            <p>Від кошика до покупки на телефоні доходять 48%, на комп'ютері — 57%. А телефони — це 88% покупців: якби вони купували як комп'ютери, було б ≈+1 600 замовлень на місяць.</p>
+            <div class="fix">«Купити в 1 клік»: лише номер телефону</div>
+          </li>
+          <li class="card find rv"><i>3</i>
+            <h3>Третина оформлень не завершується</h3>
+            <p>Оформлення почали 38,7 тис., купили 25,1 тис.: 35% зупинилися на формі. На телефоні поля не заповнюються самі, а швидкого замовлення немає.</p>
+            <div class="fix">Швидке замовлення й автозаповнення полів</div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="card dev rv">
+        <div class="dev-head">
+          <h3>Після кошика телефон програє на кожному кроці</h3>
+          <div class="legend"><span><i style="background:var(--c2)"></i>Телефон</span><span><i style="background:var(--c1)"></i>Комп'ютер</span></div>
+        </div>
+        <div class="dev-rows" id="devRows"></div>
+        <p class="note">До кошика телефон і комп'ютер майже рівні: додають 6,5% і 6,1% тих, хто відкрив товар. Різниця з'являється після кошика — саме там, де на телефоні треба заповнити форму.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ЯК ЗАРАЗ ═══ -->
+  <section class="s" id="zaraz">
+    <div class="wrap">
+      <div class="eyebrow">Як зараз</div>
+      <h2>stall.ua з телефона сьогодні</h2>
+      <p class="intro">Картка товару й кошик, знято 08.12.2026. Саме тут проходять 88% покупців.</p>
+      <div class="phones3">
+        <div class="shotc rv"><img src="img/zaraz-1.webp" width="600" height="1263" loading="lazy" data-zoom="img/zaraz-1.webp" alt="Картка товару зараз: порожні зірки (0/5), одна кнопка «Купити», немає «Купити в 1 клік»">
+          <div class="cap"><span class="n">1</span><div><h3>Одна кнопка, і та зникає</h3><p>Швидкого замовлення немає, «Купити» прокручується разом зі сторінкою. Без відгуків — порожні зірки «(0/5)», схожі на погану оцінку.</p></div></div></div>
+        <div class="shotc rv"><img src="img/zaraz-2.webp" width="600" height="1266" loading="lazy" data-zoom="img/zaraz-2.webp" alt="Під ціною блок «Спеціально для Вас ми підібрали» зі схожими підвісками">
+          <div class="cap"><span class="n">2</span><div><h3>Заміна замість доповнення</h3><p>Одразу під ціною — «Спеціально для Вас ми підібрали»: до підвіски в авто сайт пропонує інші підвіски. У замовленні в середньому 1,32 товару.</p></div></div></div>
+        <div class="shotc rv"><img src="img/zaraz-3.webp" width="600" height="1266" loading="lazy" data-zoom="img/zaraz-3.webp" alt="Кошик на телефоні: один товар і порожній екран">
+          <div class="cap"><span class="n">3</span><div><h3>Кошик — один товар і порожній екран</h3><p>Кошик відкривається на весь екран, але нічого не пропонує додати до замовлення. Місце є.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ЩО ЗМІНЮЄМО ═══ -->
+  <section class="s" id="zminy">
+    <div class="wrap">
+      <div class="eyebrow">Що пропонуємо</div>
+      <h2>Чотири зміни на шляху до покупки</h2>
+      <p class="intro">Макет: кольори й шрифти — як на stall.ua, товари-доповнення й ціни — для прикладу. Ефект — додатковий CM на місяць після запуску, від обережної до оптимістичної оцінки.</p>
+      <div class="phones4">
+        <div class="shotc rv"><img src="img/maket-1.webp" width="600" height="1257" loading="lazy" data-zoom="img/maket-1.webp" alt="Макет картки товару">
+          <div class="cap"><span class="n">1</span><div><h3>Закріплена «Купити» й дата доставки</h3><p>Панель «Купити» завжди внизу екрана, під ціною — «Відправимо завтра — отримаєте в четвер».</p><span class="eff">+₴258–517 тис.<small>на місяць</small></span></div></div></div>
+        <div class="shotc rv"><img src="img/maket-2.webp" width="600" height="1255" loading="lazy" data-zoom="img/maket-2.webp" alt="Макет швидкого замовлення «Купити в 1 клік»">
+          <div class="cap"><span class="n">2</span><div><h3>«Купити в 1 клік»</h3><p>Лише номер телефону, ім'я — за бажанням. Менеджер передзвонює й уточнює доставку та оплату, як і зараз.</p><span class="eff">+₴150–250 тис.<small>на місяць</small></span></div></div></div>
+        <div class="shotc rv"><img src="img/maket-3.webp" width="600" height="1257" loading="lazy" data-zoom="img/maket-3.webp" alt="Макет кошика з «Додайте до замовлення»">
+          <div class="cap"><span class="n">3</span><div><h3>«З цим товаром купують» і кошик</h3><p>Доповнення, а не заміна: пакет, листівка, ароматизатор. У кошику — 2–3 недорогі товари зі знижкою лише до цього замовлення.</p><span class="eff">+₴105–210 тис.<small>на місяць</small></span></div></div></div>
+        <div class="shotc rv"><img src="img/maket-4.webp" width="600" height="1255" loading="lazy" data-zoom="img/maket-4.webp" alt="Макет сторінки після оформлення з 4 товарами">
+          <div class="cap"><span class="n">4</span><div><h3>3–4 товари після оформлення</h3><p>Замість одного товару — кілька, до того самого замовлення й тієї самої посилки, без повторного введення даних.</p><span class="eff">+₴12–37 тис.<small>на місяць</small></span></div></div></div>
+      </div>
+      <div class="extra">
+        <div class="card rv"><h3>Святковий віджет через Google Tag Manager</h3><p>Вікно з пропозицією до свята, відліком і датою доставки. Ставимо без розробників STALL, вимикаємо за хвилину. До 14 лютого й 8 березня; до Нового року — якщо погодимо цього тижня.</p><span class="pill">Ефект покаже тест 50/50</span></div>
+        <div class="card rv"><h3>Дрібні правки в картці й оформленні</h3><p>«Будьте першим, хто оцінить» замість «(0/5)», автозаповнення імені й телефону, «Купити» — справжня кнопка. Прибирають дрібні перешкоди перед покупкою.</p><span class="pill">Окремо не рахуємо</span></div>
+      </div>
+      <div class="sum rv"><b>Разом ≈ +₴0,5–1 млн CM на місяць</b><p>Ефекти частково перетинаються, тому сума — верхня межа; реалістично — ближче до нижньої. Точні цифри дадуть тести.</p></div>
+    </div>
+  </section>
+
+  <!-- ═══ ПРОТОТИП ═══ -->
+  <section class="s" id="prototyp">
+    <div class="wrap">
+      <div class="eyebrow">Можна потрогати</div>
+      <h2>Інтерактивний прототип</h2>
+      <p class="intro">Натисніть «Купити в 1 клік», додайте товар у кошик, відкрийте святковий віджет і порівняйте з тим, як сторінка виглядає зараз.</p>
+      <div class="card proto">
+        <div class="proto-bar">
+          <div class="seg" role="group" aria-label="Версія прототипу">
+            <button type="button" data-v="mobile" aria-pressed="true">Телефон</button>
+            <button type="button" data-v="desktop" aria-pressed="false">Комп'ютер</button>
+          </div>
+          <a class="btn o sm" href="prototyp.html#mobile" id="protoFull" target="_blank" rel="noopener">На весь екран ↗</a>
+        </div>
+        <iframe id="protoFrame" title="Прототип нових сторінок stall.ua" data-src="prototyp.html#mobile" loading="lazy"></iframe>
+      </div>
+      <div class="card proto-m">
+        <img src="img/maket-1.webp" width="600" height="1257" loading="lazy" alt="">
+        <div><h3>Прототип для телефона</h3><p>Відкривається на весь екран: можна натискати кнопки й додавати товари в кошик.</p><a class="btn g sm" href="prototyp.html#mobile">Відкрити прототип</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ПРОГНОЗ І КАЛЬКУЛЯТОР ═══ -->
+  <section class="s" id="prognoz">
+    <div class="wrap">
+      <div class="eyebrow">Прогноз</div>
+      <h2>Скільки це дасть STALL: калькулятор</h2>
+      <p class="intro">Оберіть сценарій або рухайте повзунки — розрахунок перебудовується одразу. База — GA4 за вересень–листопад; свої цифри можна підставити в «Вихідних даних».</p>
+
+      <div class="scen">
+        <div class="seg" role="group" aria-label="Сценарій">
+          <button type="button" data-s="cons" aria-pressed="false">Обережний</button>
+          <button type="button" data-s="base" aria-pressed="true">Базовий</button>
+          <button type="button" data-s="opt" aria-pressed="false">Оптимістичний</button>
+        </div>
+        <span id="scenNote">середина наших оцінок</span>
+      </div>
+
+      <div class="calc">
+        <form class="card ctrl" id="calc" onsubmit="return false">
+          <div class="lev" style="--c:var(--c1)">
+            <div class="lev-h"><i></i><h3>Закріплена кнопка й дата доставки</h3></div>
+            <label for="atc">Додавань у кошик більше на <output id="atcO"></output></label>
+            <input type="range" id="atc" min="0" max="15" step="0.5">
+            <div class="ctx">У кошик додають <b id="atcCtx"></b> тих, хто відкрив товар</div>
+          </div>
+          <div class="lev" style="--c:var(--c2)">
+            <div class="lev-h"><i></i><h3>«Купити в 1 клік»</h3></div>
+            <label for="gap">Закриваємо розрив телефона з комп'ютером на <output id="gapO"></output></label>
+            <input type="range" id="gap" min="0" max="100" step="1">
+            <div class="ctx">Телефон: від кошика до покупки <b id="gapCtx"></b></div>
+          </div>
+          <div class="lev" style="--c:var(--c3)">
+            <div class="lev-h"><i></i><h3>«З цим товаром купують» і кошик</h3></div>
+            <label for="items">Товарів у замовленні <output id="itemsO"></output></label>
+            <input type="range" id="items" min="1.32" max="1.60" step="0.01">
+            <div class="ctx">Зараз 1,32 · з кожного доданого товару <b id="itemCtx"></b> CM</div>
+          </div>
+          <div class="lev" style="--c:var(--c4)">
+            <div class="lev-h"><i></i><h3>3–4 товари після оформлення</h3></div>
+            <label for="aft">Більше замовлень з доданим товаром на <output id="aftO"></output></label>
+            <input type="range" id="aft" min="0" max="5" step="0.5">
+            <div class="ctx">≈₴115 CM з кожного доданого товару</div>
+          </div>
+          <details class="asm">
+            <summary>Вихідні дані</summary>
+            <div class="fields">
+              <label>Замовлень на місяць<input id="orders" type="number" inputmode="numeric" min="1000" max="100000" step="100"></label>
+              <label>CM з одного замовлення, ₴<input id="cmo" type="number" inputmode="numeric" min="50" max="3000" step="1"></label>
+              <label>CM з доданого товару, ₴<input id="icm" type="number" inputmode="numeric" min="20" max="600" step="5"></label>
+              <label>Частка замовлень з телефона, %<input id="msh" type="number" inputmode="decimal" min="0" max="100" step="0.5"></label>
+            </div>
+            <p class="note">CM — маржа після змінних витрат (собівартість, пакування, комісія LiqPay). Замовлення — за GA4; він бачить ≈8 з 10 замовлень, тож реальна база більша, а оцінка — обережна.</p>
+          </details>
+        </form>
+
+        <div class="card res" aria-live="polite">
+          <div class="res-top">
+            <div class="res-main">
+              <div class="k">Додатковий CM на місяць</div>
+              <b class="num" id="rMonth">—</b>
+              <span>коли всі чотири зміни працюють на весь трафік</span>
+            </div>
+            <div class="res-year">
+              <div class="k">За 2027 рік</div>
+              <b class="num" id="rYear">—</b>
+              <span>з урахуванням тестів і запуску по черзі</span>
+            </div>
+          </div>
+          <div class="mini">
+            <div><div class="k">Замовлень на місяць</div><b class="num" id="rOrders">—</b><em id="rOrdersD"></em></div>
+            <div><div class="k">Купують з тих, хто відкрив товар</div><b class="num" id="rConv">—</b><em id="rConvD"></em></div>
+            <div><div class="k">CM на місяць, разом</div><b class="num" id="rCm">—</b><em id="rCmD"></em></div>
+          </div>
+
+          <div class="chart-h">
+            <h3>Додатковий CM по місяцях 2027, ₴ тис.</h3>
+            <div class="legend" id="chartLegend"></div>
+          </div>
+          <div class="chart" id="chart"><svg id="svg" role="img" aria-label="Стовпчиковий графік додаткового CM по місяцях 2027 року"></svg><div class="tip" id="tip"></div></div>
+          <p class="note" style="margin-top:6px">Січень–березень — тести: нове бачить половина відвідувачів, тож ефект неповний. Сезонність не враховано.</p>
+
+          <table class="brk">
+            <thead><tr><th>Зміна</th><th class="ch">Що змінюється</th><th class="r">+ замовлень</th><th class="r">+ CM на місяць</th></tr></thead>
+            <tbody id="brk"></tbody>
+            <tfoot><tr><td>Разом</td><td class="ch"></td><td class="r" id="brkO"></td><td class="r" id="brkC"></td></tr></tfoot>
+          </table>
+          <details class="mon"><summary>Таблиця по місяцях</summary><div class="tw" id="monTable"></div></details>
+          <p class="note">Ефекти частково перетинаються, тому сума — верхня межа. Святковий віджет і email сюди не входять. Приріст для кнопки й допродажу — оцінки за результатами інших магазинів; точні цифри для STALL дадуть тести.</p>
+        </div>
+      </div>
+      <div class="sticky-res" aria-hidden="true"><span>Додатковий CM на місяць</span><b class="num" id="rSticky">—</b></div>
+    </div>
+  </section>
+
+  <!-- ═══ ЯК ПЕРЕВІРЯЄМО ═══ -->
+  <section class="s" id="testy">
+    <div class="wrap">
+      <div class="eyebrow">Без ризику для продажів</div>
+      <h2>Як перевіряємо кожну зміну</h2>
+      <div class="grid4">
+        <div class="card rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M4 7h5M4 12h5M15 12h5M15 17h5"/></svg></div><h3>Половина бачить нове</h3><p>A/B-тест: частина відвідувачів бачить сайт як зараз, частина — зміну. Для всіх вмикаємо лише переможця.</p></div>
+        <div class="card rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 10h16M9 15h6"/></svg></div><h3>Рахуємо в CRM</h3><p>GA4 бачить ≈8 з 10 замовлень, тому підсумок тесту — за замовленнями в CRM: варіант тесту записуємо в замовлення.</p></div>
+        <div class="card rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Трафіку вистачає</h3><p>≈265 тис. українців відкривають товар щомісяця. Тесту кнопки потрібно ≈23 тис. на варіант — ≈2 тижні з урахуванням днів тижня.</p></div>
+        <div class="card rv"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Не чіпаємо пік</h3><p>У грудні — лише те, що не змінює оформлення. Тести блоку купівлі — з січня, і кожен відвідувач бачить лише один із них.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ПЛАН ═══ -->
+  <section class="s" id="plan">
+    <div class="wrap">
+      <div class="eyebrow">План</div>
+      <h2>Від першої зміни до всього трафіку — три місяці</h2>
+      <div class="plan">
+        <div class="card step now rv"><span class="when">Грудень · зараз</span><h3>Те, що не чіпає оформлення</h3><ul><li>Дата доставки й «Встигнемо до Нового року»</li><li>Дрібні правки: без «(0/5)», автозаповнення</li><li>Тест після оформлення: 1 товар проти 3–4</li></ul></div>
+        <div class="card step rv"><span class="when">Січень</span><h3>Тести блоку купівлі</h3><ul><li>Закріплена кнопка «Купити», ≈2 тижні</li><li>«Купити в 1 клік», лише телефони, ≈3 тижні</li></ul></div>
+        <div class="card step rv"><span class="when">Лютий</span><h3>Більше товарів у замовленні</h3><ul><li>«З цим товаром купують» і «Додайте до замовлення» — тест</li><li>Святковий віджет до 14 лютого</li></ul></div>
+        <div class="card step rv"><span class="when">Березень</span><h3>Переможці — на всіх</h3><ul><li>Переможні варіанти — на весь трафік</li><li>Віджет до 8 березня</li><li>Підсумок і наступні гіпотези</li></ul></div>
+      </div>
+
+      <div class="eyebrow" style="margin-top:64px">Що потрібно від STALL</div>
+      <ul class="card needs">
+        <li class="u"><b>Цього тижня:</b> доступ до GTM з правом публікації і чи є в оформленні поле промокоду</li>
+        <li>Хто з розробників робитиме зміни і коли</li>
+        <li>Вивантаження позицій замовлень за 6–12 місяців — для пар «купують разом»</li>
+        <li>Скільки замовлень зараз додають товар після оформлення і як його оплачують</li>
+        <li>Чи може відділ продажу передзвонювати за швидкими замовленнями і за який час</li>
+        <li>Чи можна вести кілька тестів через <code>exp_id_f</code> і передавати варіант у GA4 та CRM</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <div>
+        <h2>Почнімо з того, що можна вже в грудні</h2>
+        <p>Дата доставки, дрібні правки й тест після оформлення не змінюють оформлення — їх можна запускати навіть у пік. Тести кнопки й «Купити в 1 клік» — у січні.</p>
+      </div>
+      <div class="actions">
+        <a class="btn g" href="#prognoz">До калькулятора</a>
+        <a class="btn o" href="prototyp.html#mobile">Відкрити прототип</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">UAATEAM для STALL · 17.12.2026. Дані: GA4 stall.ua, лише Україна, 1 вересня – 30 листопада 2026; сайт перевірено з телефона 08.12.2026. Ефекти — оцінки, а не заміри: точні цифри дадуть тести. Макети й прототип — не остаточний дизайн, його погоджуємо з дизайнером STALL.</div>
+</footer>
+
+<dialog class="lb" id="lb"><button type="button" aria-label="Закрити">×</button><img alt=""></dialog>
+
+<script>
+(() => {
+  /* ── Вихідні дані: GA4 stall.ua, Україна, 01.09–30.11.2026 ── */
+  const GA = {
+    view: 796565, cart: 51284, checkout: 38673, buy: 25078,
+    m: { view: 702768, cart: 45706, checkout: 34461, buy: 22132 },
+    d: { view: 83164, cart: 5066, checkout: 4045, buy: 2867 },
+  };
+  const CM_PH = GA.m.buy / GA.m.cart;   // телефон: від кошика до покупки, 48,4%
+  const CD_PC = GA.d.buy / GA.d.cart;   // комп'ютер: 56,6%
+  const ATC0 = GA.cart / GA.view;       // 6,4%
+  const CONV0 = GA.buy / GA.view;       // 3,15%
+  const ITEMS0 = 1.32, AFTER_CM = 115;
+  const DEF = { orders: 10717, cmo: 482, icm: 135, msh: +(GA.m.buy / GA.buy * 100).toFixed(1) };
+
+  const PRE = {
+    cons: { atc: 5, gap: 20, items: 1.40, aft: 1, icm: 120, note: 'нижня межа наших оцінок' },
+    base: { atc: 7.5, gap: 25, items: 1.42, aft: 2, icm: 135, note: 'середина наших оцінок' },
+    opt:  { atc: 10, gap: 33, items: 1.45, aft: 3, icm: 150, note: 'верхня межа наших оцінок' },
+  };
+  const LEV = [
+    { k: 'btn', name: 'Кнопка й дата доставки', c: 'var(--c1)', hex: '#2aa957' },
+    { k: 'one', name: '«Купити в 1 клік»', c: 'var(--c2)', hex: '#8b4fe0' },
+    { k: 'xs',  name: 'Допродаж у картці й кошику', c: 'var(--c3)', hex: '#f2a600' },
+    { k: 'aft', name: 'Товари після оформлення', c: 'var(--c4)', hex: '#257de0' },
+  ];
+  // частка ефекту по місяцях 2027: у місяць тесту нове бачить половина відвідувачів
+  const RAMP = {
+    btn: [.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    one: [.5, .5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    xs:  [0, .5, .5, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    aft: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  };
+  const MON = ['Січ', 'Лют', 'Бер', 'Кві', 'Тра', 'Чер', 'Лип', 'Сер', 'Вер', 'Жов', 'Лис', 'Гру'];
+  const MON_FULL = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+
+  const nfs = {};
+  const nf = (v, d = 0) => (nfs[d] ||= new Intl.NumberFormat('uk-UA', { minimumFractionDigits: d, maximumFractionDigits: d })).format(v);
+  const pct = (v, d = 1) => nf(v * 100, d) + '%';
+  const money = (v) => {
+    const a = Math.abs(v);
+    if (a >= 1e6) return '₴' + nf(v / 1e6, a >= 1e7 ? 1 : 2) + ' млн';
+    return '₴' + nf(Math.round(v / 1000)) + ' тис.';
+  };
+  const $ = (id) => document.getElementById(id);
+
+  /* ── пари «телефон / комп'ютер» ── */
+  const rows = [
+    { h: 'Кошик → оформлення', m: GA.m.checkout / GA.m.cart, d: GA.d.checkout / GA.d.cart },
+    { h: 'Оформлення → покупка', m: GA.m.buy / GA.m.checkout, d: GA.d.buy / GA.d.checkout },
+    { h: 'Кошик → покупка', m: CM_PH, d: CD_PC, hl: true },
+  ];
+  $('devRows').innerHTML = rows.map((r) => `
+    <div class="dev-row${r.hl ? ' hl' : ''}"><h4>${r.h}</h4><div class="pair">
+      <div class="bar"><span>Телефон</span><span class="t"><i style="width:${(r.m * 100).toFixed(1)}%;background:var(--c2)"></i><b style="left:${(r.m * 100).toFixed(1)}%">${pct(r.m, 0)}</b></span></div>
+      <div class="bar"><span>Комп'ютер</span><span class="t"><i style="width:${(r.d * 100).toFixed(1)}%;background:var(--c1)"></i><b style="left:${(r.d * 100).toFixed(1)}%">${pct(r.d, 0)}</b></span></div>
+    </div></div>`).join('');
+
+  /* ── калькулятор ── */
+  const el = { atc: $('atc'), gap: $('gap'), items: $('items'), aft: $('aft'), orders: $('orders'), cmo: $('cmo'), icm: $('icm'), msh: $('msh') };
+  const num = (e, def) => { const v = parseFloat(String(e.value).replace(',', '.')); return Number.isFinite(v) && v > 0 ? v : def; };
+
+  function setScenario(s) {
+    const p = PRE[s];
+    el.atc.value = p.atc; el.gap.value = p.gap; el.items.value = p.items; el.aft.value = p.aft; el.icm.value = p.icm;
+    document.querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === s)));
+    $('scenNote').textContent = p.note;
+    render();
+  }
+  function custom() {
+    document.querySelectorAll('[data-s]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    $('scenNote').textContent = 'свій сценарій';
+  }
+
+  function compute() {
+    const O = num(el.orders, DEF.orders), cmo = num(el.cmo, DEF.cmo), icm = num(el.icm, DEF.icm);
+    const msh = Math.min(num(el.msh, DEF.msh), 100) / 100;
+    const atc = +el.atc.value / 100, gap = +el.gap.value / 100, items = +el.items.value, aft = +el.aft.value / 100;
+    const mob = CM_PH + gap * (CD_PC - CM_PH);
+    const o1 = O * atc;
+    const o2 = O * msh * (mob / CM_PH - 1);
+    const cm = { btn: o1 * cmo, one: o2 * cmo, xs: O * (items - ITEMS0) * icm, aft: O * aft * AFTER_CM };
+    const total = cm.btn + cm.one + cm.xs + cm.aft;
+    const months = MON.map((_, i) => { const r = {}; LEV.forEach((l) => { r[l.k] = cm[l.k] * RAMP[l.k][i]; }); return r; });
+    const year = months.reduce((s, m) => s + LEV.reduce((a, l) => a + m[l.k], 0), 0);
+    return { O, cmo, icm, atc, gap, items, aft, mob, o1, o2, cm, total, months, year };
+  }
+
+  const fill = (r) => { const p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty('--f', p + '%'); };
+
+  function render() {
+    const R = compute();
+    ['atc', 'gap', 'items', 'aft'].forEach((k) => fill(el[k]));
+    $('atcO').textContent = '+' + nf(R.atc * 100, R.atc * 100 % 1 ? 1 : 0) + '%';
+    $('atcCtx').textContent = pct(ATC0) + ' → ' + pct(ATC0 * (1 + R.atc));
+    $('gapO').textContent = nf(R.gap * 100) + '%';
+    $('gapCtx').textContent = pct(CM_PH) + ' → ' + pct(R.mob) + ' (комп’ютер — ' + pct(CD_PC) + ')';
+    $('itemsO').textContent = nf(R.items, 2);
+    $('itemCtx').textContent = '₴' + nf(R.icm);
+    $('aftO').textContent = '+' + nf(R.aft * 100, R.aft * 100 % 1 ? 1 : 0) + ' в. п.';
+
+    const extraO = R.o1 + R.o2;
+    $('rMonth').textContent = '+' + money(R.total);
+    $('rSticky').textContent = '+' + money(R.total);
+    $('rYear').textContent = '+' + money(R.year);
+    $('rOrders').innerHTML = nf(R.O + extraO) + ' <s>з ' + nf(R.O) + '</s>';
+    $('rOrdersD').textContent = '+' + nf(extraO) + ' (+' + pct(extraO / R.O) + ')';
+    $('rConv').innerHTML = pct(CONV0 * (1 + extraO / R.O), 2) + ' <s>з ' + pct(CONV0, 2) + '</s>';
+    $('rConvD').textContent = 'з 100 відкритих товарів';
+    const base = R.O * R.cmo;
+    $('rCm').innerHTML = money(base + R.total) + ' <s>з ' + money(base) + '</s>';
+    $('rCmD').textContent = '+' + pct(R.total / base);
+
+    const ch = {
+      btn: 'у кошик ' + pct(ATC0) + ' → ' + pct(ATC0 * (1 + R.atc)),
+      one: 'телефон: кошик → покупка ' + pct(CM_PH, 0) + ' → ' + pct(R.mob),
+      xs: 'товарів у замовленні 1,32 → ' + nf(R.items, 2),
+      aft: '+' + nf(R.aft * 100, R.aft * 100 % 1 ? 1 : 0) + ' в. п. замовлень з доданим товаром',
+    };
+    const ord = { btn: R.o1, one: R.o2, xs: 0, aft: 0 };
+    $('brk').innerHTML = LEV.map((l) => `<tr><td><i style="background:${l.c}"></i>${l.name}</td><td class="ch">${ch[l.k]}</td><td class="r">${ord[l.k] ? '+' + nf(ord[l.k]) : '—'}</td><td class="r">+${money(R.cm[l.k])}</td></tr>`).join('');
+    $('brkO').textContent = '+' + nf(extraO);
+    $('brkC').textContent = '+' + money(R.total);
+
+    $('monTable').innerHTML = '<table><thead><tr><th>Місяць 2027</th>' + LEV.map((l) => `<th>${l.name}</th>`).join('') + '<th>Разом</th></tr></thead><tbody>' +
+      R.months.map((m, i) => '<tr><td>' + MON_FULL[i] + '</td>' + LEV.map((l) => `<td>${money(m[l.k])}</td>`).join('') + `<td><b>${money(LEV.reduce((a, l) => a + m[l.k], 0))}</b></td></tr>`).join('') +
+      `</tbody><tfoot><tr><td><b>За рік</b></td>${LEV.map((l) => `<td>${money(R.months.reduce((a, m) => a + m[l.k], 0))}</td>`).join('')}<td><b>${money(R.year)}</b></td></tr></tfoot></table>`;
+
+    drawChart(R);
+  }
+
+  /* ── графік: складені стовпчики, 2px проміжки, заокруглений верх ── */
+  const svg = $('svg'), tip = $('tip'), box = $('chart');
+  $('chartLegend').innerHTML = LEV.map((l) => `<span><i style="background:${l.c}"></i>${l.name}</span>`).join('');
+  let last = null;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const topRound = (x, y, w, h, r) => { r = Math.min(r, h, w / 2); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; };
+  function niceStep(max) { const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
+
+  function drawChart(R) {
+    last = R;
+    const W = svg.clientWidth || 600, H = 300, L = 46, B = 26, T = 10;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.textContent = '';
+    const tot = R.months.map((m) => LEV.reduce((a, l) => a + m[l.k], 0));
+    const maxV = Math.max(...tot, 1);
+    const step = niceStep(maxV), top = Math.ceil(maxV / step) * step;
+    const y = (v) => T + (H - T - B) * (1 - v / top);
+    for (let v = 0; v <= top + 1; v += step) {
+      svg.append(mk('line', { x1: L, x2: W, y1: y(v), y2: y(v), class: 'grid' }));
+      const t = mk('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end', class: 'ax' }); t.textContent = nf(v / 1000); svg.append(t);
+    }
+    const band = (W - L) / 12, bw = Math.min(band * .62, 42);
+    R.months.forEach((m, i) => {
+      const x = L + band * i + (band - bw) / 2;
+      let cur = H - B;
+      const segs = LEV.map((l) => ({ l, v: m[l.k] })).filter((s) => s.v > 0);
+      segs.forEach((s, j) => {
+        const h = (H - T - B) * s.v / top;
+        const isTop = j === segs.length - 1;
+        const hh = Math.max(h - (isTop ? 0 : 2), 0);
+        const yy = cur - h;
+        if (hh > 0) svg.append(isTop ? mk('path', { d: topRound(x, yy, bw, hh, 4), fill: s.l.hex })
+                                     : mk('rect', { x, y: yy + 2, width: bw, height: hh, fill: s.l.hex }));
+        cur -= h;
+      });
+      if (band >= 36 || i % 2 === 0) { const lt = mk('text', { x: L + band * i + band / 2, y: H - 6, 'text-anchor': 'middle', class: 'ax' }); lt.textContent = MON[i]; svg.append(lt); }
+      const hit = mk('rect', { x: L + band * i, y: T, width: band, height: H - T - B, class: 'hit', tabindex: '0', 'data-i': i, 'aria-label': `${MON_FULL[i]}: ${money(tot[i])}` });
+      svg.append(hit);
+    });
+  }
+
+  function showTip(i, evt) {
+    if (!last) return;
+    const m = last.months[i];
+    const t = LEV.reduce((a, l) => a + m[l.k], 0);
+    tip.innerHTML = `<h4>${MON_FULL[i]} 2027</h4>` + LEV.slice().reverse().map((l) => `<div><span><i style="background:${l.c}"></i>${l.name}</span><b>${money(m[l.k])}</b></div>`).join('') + `<div class="tt"><span>Разом</span><b>${money(t)}</b></div>`;
+    const bx = box.getBoundingClientRect();
+    const band = (svg.clientWidth - 46) / 12;
+    let x = 46 + band * i + band / 2 + 12;
+    const tw = tip.offsetWidth || 220;
+    if (x + tw > bx.width) x = 46 + band * i + band / 2 - tw - 12;
+    tip.style.left = Math.max(0, x) + 'px'; tip.style.top = '8px';
+    tip.classList.add('on');
+  }
+  svg.addEventListener('pointermove', (e) => { const h = e.target.closest('.hit'); if (h) showTip(+h.dataset.i, e); else tip.classList.remove('on'); });
+  svg.addEventListener('pointerleave', () => tip.classList.remove('on'));
+  svg.addEventListener('focusin', (e) => { const h = e.target.closest('.hit'); if (h) showTip(+h.dataset.i); });
+  svg.addEventListener('focusout', () => tip.classList.remove('on'));
+  new ResizeObserver(() => last && drawChart(last)).observe(box);
+
+  ['atc', 'gap', 'items', 'aft'].forEach((k) => el[k].addEventListener('input', () => { custom(); render(); }));
+  el.icm.addEventListener('input', () => { custom(); render(); });
+  ['orders', 'cmo', 'msh'].forEach((k) => el[k].addEventListener('input', render));
+  document.querySelectorAll('[data-s]').forEach((b) => b.addEventListener('click', () => setScenario(b.dataset.s)));
+  el.orders.value = DEF.orders; el.cmo.value = DEF.cmo; el.msh.value = DEF.msh;
+  setScenario('base');
+
+  /* підсумок унизу екрана на телефоні — ховаємо, коли видно сам результат */
+  const stickyRes = document.querySelector('.sticky-res');
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => stickyRes.classList.toggle('off', es[0].isIntersecting)).observe(document.querySelector('.res-main'));
+
+  /* ── прототип ── */
+  const pf = $('protoFrame'), pfull = $('protoFull');
+  const loadProto = () => { if (!pf.getAttribute('src')) pf.setAttribute('src', pf.dataset.src); };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { loadProto(); o.disconnect(); } }, { rootMargin: '400px' }).observe(pf);
+  } else loadProto();
+  document.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.v;
+    document.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    pf.setAttribute('src', 'prototyp.html#' + v); pfull.href = 'prototyp.html#' + v;
+  }));
+
+  /* ── збільшення картинок ── */
+  const lb = $('lb'), lbImg = lb.querySelector('img');
+  const open = (src, alt) => { lbImg.src = src; lbImg.alt = alt || ''; lb.showModal(); };
+  document.addEventListener('click', (e) => {
+    const z = e.target.closest('[data-zoom]');
+    if (z) { const img = z.tagName === 'IMG' ? z : z.querySelector('img'); open(z.dataset.zoom, img && img.alt); return; }
+    if (e.target === lb || e.target.closest('.lb button')) lb.close();
+  });
+  document.addEventListener('keydown', (e) => { const z = e.target.closest && e.target.closest('.pic[data-zoom]'); if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(z.dataset.zoom, z.querySelector('img').alt); } });
+
+  /* ── поява блоків ── */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach((n) => io.observe(n));
+  } else document.querySelectorAll('.rv').forEach((n) => n.classList.add('in'));
+})();
+</script>
+</body>
+</html>

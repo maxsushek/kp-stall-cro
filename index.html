@@ -272,7 +272,7 @@
     .fields { grid-template-columns: minmax(0, 1fr); }
   }
 
-  /* як перевіряємо, план, потрібно */
+  /* як перевіряємо, план */
   .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
   .grid4 .card { padding: 22px; }
   .ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--pl); color: var(--pd); }
@@ -286,18 +286,13 @@
   .step ul { list-style: none; margin-top: 8px; }
   .step li { font-size: 14.5px; color: var(--ink2); padding: 6px 0 6px 18px; position: relative; }
   .step li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--p); }
-  .needs { padding: 26px 28px; margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 40px; }
-  .needs li { list-style: none; position: relative; padding: 10px 0 10px 34px; font-size: 15px; border-bottom: 1px solid var(--line); }
-  .needs li::before { content: ""; position: absolute; left: 0; top: 11px; width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--p); }
-  .needs li.u::before { border-color: var(--red); background: var(--redl); }
-  .needs li.u b { color: #b4232a; }
   @media (max-width: 980px) { .grid4, .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ga { grid-template-columns: minmax(0, 1fr); } .dev-rows { grid-template-columns: minmax(0, 1fr); gap: 22px; } .phones4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px; } }
   @media (max-width: 760px) {
     .phones3 { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; scroll-padding: 16px; }
     .phones3 > * { scroll-snap-align: start; }
-    .extra, .needs { grid-template-columns: minmax(0, 1fr); }
+    .extra { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 560px) { .grid4, .plan { grid-template-columns: minmax(0, 1fr); } .phones4 { grid-template-columns: minmax(0, 1fr); } .phones4 .shotc img { max-width: 260px; } .dev { padding: 20px 16px; } .needs { padding: 18px 16px; } section.s { padding-top: 64px; } }
+  @media (max-width: 560px) { .grid4, .plan { grid-template-columns: minmax(0, 1fr); } .phones4 { grid-template-columns: minmax(0, 1fr); } .phones4 .shotc img { max-width: 260px; } .dev { padding: 20px 16px; } section.s { padding-top: 64px; } }
 
   /* фінал */
   .final { margin-top: 96px; background: var(--ink); color: #fff; }
@@ -450,7 +445,7 @@
           <div class="cap"><span class="n">4</span><div><h3>3–4 товари після оформлення</h3><p>Замість одного товару — кілька, до того самого замовлення й тієї самої посилки, без повторного введення даних.</p><span class="eff">+₴12–37 тис.<small>на місяць</small></span></div></div></div>
       </div>
       <div class="extra">
-        <div class="card rv"><h3>Святковий віджет через Google Tag Manager</h3><p>Вікно з пропозицією до свята, відліком і датою доставки. Ставимо без розробників STALL, вимикаємо за хвилину. До 14 лютого й 8 березня; до Нового року — якщо погодимо цього тижня.</p><span class="pill">Ефект покаже тест 50/50</span></div>
+        <div class="card rv"><h3>Святковий віджет через Google Tag Manager</h3><p>Вікно з пропозицією до свята, відліком і датою доставки. Ставимо без розробників STALL, вимикаємо за хвилину. До 14 лютого й 8 березня.</p><span class="pill">Ефект покаже тест 50/50</span></div>
         <div class="card rv"><h3>Дрібні правки в картці й оформленні</h3><p>«Будьте першим, хто оцінить» замість «(0/5)», автозаповнення імені й телефону, «Купити» — справжня кнопка. Прибирають дрібні перешкоди перед покупкою.</p><span class="pill">Окремо не рахуємо</span></div>
       </div>
       <div class="sum rv"><b>Разом ≈ +₴0,5–1 млн CM на місяць</b><p>Ефекти частково перетинаються, тому сума — верхня межа; реалістично — ближче до нижньої. Точні цифри дадуть тести.</p></div>
@@ -598,16 +593,6 @@
         <div class="card step rv"><span class="when">Лютий</span><h3>Більше товарів у замовленні</h3><ul><li>«З цим товаром купують» і «Додайте до замовлення» — тест</li><li>Святковий віджет до 14 лютого</li></ul></div>
         <div class="card step rv"><span class="when">Березень</span><h3>Переможці — на всіх</h3><ul><li>Переможні варіанти — на весь трафік</li><li>Віджет до 8 березня</li><li>Підсумок і наступні гіпотези</li></ul></div>
       </div>
-
-      <div class="eyebrow" style="margin-top:64px">Що потрібно від STALL</div>
-      <ul class="card needs">
-        <li class="u"><b>Цього тижня:</b> доступ до GTM з правом публікації і чи є в оформленні поле промокоду</li>
-        <li>Хто з розробників робитиме зміни і коли</li>
-        <li>Вивантаження позицій замовлень за 6–12 місяців — для пар «купують разом»</li>
-        <li>Скільки замовлень зараз додають товар після оформлення і як його оплачують</li>
-        <li>Чи може відділ продажу передзвонювати за швидкими замовленнями і за який час</li>
-        <li>Чи можна вести кілька тестів через <code>exp_id_f</code> і передавати варіант у GA4 та CRM</li>
-      </ul>
     </div>
   </section>
 

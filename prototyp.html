@@ -474,7 +474,7 @@
           <h2>Новорічний віджет · через GTM</h2>
           <p class="lead">Пропозиція до Нового року в кутку екрана. Ставимо її кодом через Google Tag Manager, який на stall.ua вже є: розробники не потрібні, сайт і оформлення не змінюються, вимкнути можна за хвилину.</p>
           <ul>
-            <li>Подарунок з'являється за кілька секунд, вікно відкривається саме один раз за візит або за натисканням. У прототипі — через 3 і 12&nbsp;с.</li>
+            <li>Подарунок з'являється за кілька секунд, вікно відкривається саме один раз за візит або за натисканням. У прототипі — лише за натисканням.</li>
             <li>У вікні — нова ціна саме цього товару, відлік до Нового року й дата доставки: видно, що подарунок встигне до свята.</li>
             <li>«Замовити зі знижкою» кладе товар у кошик, промокод підставляється сам. У кошику знижка — окремим рядком, її можна прибрати.</li>
             <li>Знижка — лише на товари без акційної ціни: «до −70%» на сайті вже є, і вдруге їх не знижуємо.</li>
@@ -738,9 +738,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ROOTS = { m: document.querySelector('[data-root=m]'), d: document.querySelector('[data-root=d]') };
   let mode = 'm', tab = 'product', cart = [], justAdded = null;
-  // новорічний віджет: показано значок, відкривали вікно, знижку активовано, промокод у кошику
-  let giftShown = false, giftOpened = false, claimed = false, promo = false;
-  const AUTO = !/[?&]noauto/.test(location.search), T0 = Date.now();
+  // новорічний віджет: показано значок, знижку активовано, промокод у кошику
+  let giftShown = false, claimed = false, promo = false;
   const post = new Set();
   const R = () => ROOTS[mode];
   const q = (s) => R().querySelector(s);
@@ -867,7 +866,7 @@
   }
   for (const r of Object.values(ROOTS)) r.querySelector('[data-v=product]').addEventListener('scroll', () => requestAnimationFrame(labelCheck), { passive: true });
   function openGift() {
-    closeAll(); giftShow(); giftOpened = true; tick();
+    closeAll(); giftShow(); tick();
     q('[data-o=shade]').classList.add('open'); q('[data-o=gwin]').classList.add('open');
   }
   function openQuick(fromCart = false) {
@@ -974,16 +973,9 @@
   renderAll();
   setMode(location.hash === '#desktop' ? 'd' : 'm', true);
 
-  // ── Віджет сам: значок через 3 с, вікно один раз через 12 с — лише на картці, коли нічого не відкрито ──
+  // ── Прототип починаємо з кроку 1: значок-подарунок з'являється через 3 с, а вікно віджета — лише за натисканням.
+  // Саме воно не відкривається: інакше прототип перемикався на крок 5 (GTM), доки до нього докрутять ──
   setTimeout(giftShow, 3000);
-  if (AUTO) {
-    const ao = setInterval(() => {
-      if (giftOpened || claimed) return clearInterval(ao);
-      if (Date.now() - T0 < 12000 || tab !== 'product' || R().querySelector('.open')) return;
-      if (!giftShown) giftShow();
-      openGift(); setTab('gift'); clearInterval(ao);
-    }, 1000);
-  }
 })();
 </script>
 </body>
